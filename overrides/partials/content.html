@@ -1,0 +1,13 @@
+{#-
+  在主题默认内容布局的基础上，在正文顶部加入 front matter 元数据卡片。
+-#}
+{% include "partials/metadata.html" %}
+{% include "partials/actions.html" %}
+{% if "\u003ch1" not in page.content %}
+  <h1>{{ page.title | d(config.site_name, true) }}</h1>
+{% endif %}
+{{ page.content }}
+{% include "partials/tags.html" %}
+{% include "partials/source-file.html" %}
+{% include "partials/feedback.html" %}
+{% include "partials/comments.html" %}

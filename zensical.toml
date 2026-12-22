@@ -1,0 +1,102 @@
+[project]
+site_url = "https://panda-is-cat.github.io/blog/"
+site_name = "Panda's Blog"
+site_description = "记录技术、生活与思考的个人博客"
+site_author = "Panda"
+copyright = "Copyright &copy; 2026 Panda"
+
+repo_url = "https://github.com/Panda-is-cat/blog"
+repo_name = "Panda-is-cat/blog"
+edit_uri = "edit/main/docs/"
+
+extra_css = ["stylesheets/extra.css"]
+
+[project.theme]
+variant = "modern"
+custom_dir = "overrides"
+language = "zh"
+features = [
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "切换到浅色模式"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "切换到深色模式"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "切换到系统主题"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/Panda-is-cat"
+
+# Giscus 配置。安装 Giscus GitHub App 后即可使用：
+# https://github.com/apps/giscus
+[project.extra.giscus]
+repo = "Panda-is-cat/blog"
+repo_id = "R_kgDOWdB9GA"
+category = "Announcements"
+category_id = "DIC_kwDOWdB9GM4DOE8w"
+mapping = "pathname"
+reactions_enabled = "1"
+emit_metadata = "1"
+input_position = "top"
+lang = "zh-CN"
+
+# 博客插件，文章放在 docs/blog/posts/ 下。
+[project.plugins.blog]
+blog_dir = "blog"
+post_url_format = "{slug}"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}

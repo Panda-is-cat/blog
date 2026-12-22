@@ -1,0 +1,66 @@
+{#-
+  Giscus 评论区。front matter 中设置 `comment: true`（或 `comments: true`）启用。
+  仓库、分类等信息在 zensical.toml 的 [project.extra.giscus] 中配置。
+-#}
+{% if page.meta and (page.meta.comment or page.meta.comments) %}
+  {% set giscus = config.extra.giscus %}
+  <section class="giscus-comments">
+    <h2 id="__comments">{{ lang.t("meta.comments") }}</h2>
+    {% if giscus and giscus.repo and giscus.repo_id and giscus.category and giscus.category_id %}
+      <div class="giscus"></div>
+      <script
+        src="https://giscus.app/client.js"
+        data-repo="{{ giscus.repo }}"
+        data-repo-id="{{ giscus.repo_id }}"
+        data-category="{{ giscus.category }}"
+        data-category-id="{{ giscus.category_id }}"
+        data-mapping="{{ giscus.mapping | d('pathname') }}"
+        data-strict="0"
+        data-reactions-enabled="{{ giscus.reactions_enabled | d('1') }}"
+        data-emit-metadata="{{ giscus.emit_metadata | d('1') }}"
+        data-input-position="{{ giscus.input_position | d('top') }}"
+        data-theme="preferred_color_scheme"
+        data-lang="{{ giscus.lang | d('zh-CN') }}"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async
+      ></script>
+      <script>
+        // 让 Giscus 跟随站点的浅色 / 深色主题。
+        (function () {
+          var script = document.querySelector("script[src*=giscus]")
+          if (!script) return
+
+          function getTheme() {
+            var palette = window.__md_get && window.__md_get("__palette")
+            if (palette && typeof palette.color === "object") {
+              return palette.color.scheme === "slate" ? "transparent_dark" : "light"
+            }
+            return "preferred_color_scheme"
+          }
+
+          script.setAttribute("data-theme", getTheme())
+
+          function syncTheme() {
+            var frame = document.querySelector(".giscus-frame")
+            if (!frame) return
+            frame.contentWindow.postMessage(
+              { giscus: { setConfig: { theme: getTheme() } } },
+              "https://giscus.app"
+            )
+          }
+
+          document.addEventListener("DOMContentLoaded", function () {
+            var palette = document.querySelector("[data-md-component=palette]")
+            if (palette) palette.addEventListener("change", syncTheme)
+          })
+        })()
+      </script>
+    {% else %}
+      <p class="giscus-comments__notice">
+        请在 <code>zensical.toml</code> 的 <code>[project.extra.giscus]</code>
+        中填写 Giscus 配置。
+      </p>
+    {% endif %}
+  </section>
+{% endif %}

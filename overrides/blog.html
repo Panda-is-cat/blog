@@ -1,0 +1,25 @@
+{#-
+  博客首页、归档页、分类页和作者页使用的模板。
+  这些页面不经过 partials/content.html，所以在这里同样加入元数据与评论区。
+-#}
+{% extends "main.html" %}
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    <div class="md-content__inner">
+      <a id="__skip" tabindex="-1"></a>
+      {% include "partials/metadata.html" %}
+      <header class="md-typeset">
+        {{ page.content }}
+      </header>
+      {% for post in posts %}
+        {% include "partials/post.html" %}
+      {% endfor %}
+      {% if pagination %}
+        {% block pagination %}
+          {% include "partials/pagination.html" %}
+        {% endblock %}
+      {% endif %}
+      {% include "partials/comments.html" %}
+    </div>
+  </div>
+{% endblock %}

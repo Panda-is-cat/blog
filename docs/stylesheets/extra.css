@@ -1,0 +1,118 @@
+/* 页面顶部的 front matter 元数据卡片 */
+.doc-meta {
+  margin: 0 0 1.6rem;
+  padding: 0.7rem 0.9rem 0.8rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 0.2rem solid var(--md-primary-fg-color);
+  border-radius: 0.35rem;
+  background: var(--md-default-fg-color--lightest);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.doc-meta__title {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+  color: var(--md-primary-fg-color);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.doc-meta__title svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentcolor;
+}
+
+.doc-meta__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.doc-meta__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.doc-meta__key {
+  flex: none;
+  color: var(--md-default-fg-color--light);
+  font-family: var(--md-code-font-family, "Roboto Mono", monospace);
+  font-size: 0.62rem;
+}
+
+.doc-meta__key::after {
+  content: ":";
+}
+
+.doc-meta__value {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  min-width: 0;
+  color: var(--md-default-fg-color);
+  overflow-wrap: anywhere;
+}
+
+.doc-meta__chip {
+  display: inline-block;
+  padding: 0 0.35rem;
+  border-radius: 0.2rem;
+  background: var(--md-default-bg-color);
+  font-size: 0.64rem;
+}
+
+.doc-meta__bool,
+.doc-meta__empty {
+  color: var(--md-default-fg-color--light);
+  font-family: var(--md-code-font-family, "Roboto Mono", monospace);
+  font-size: 0.64rem;
+}
+
+.doc-meta code {
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Giscus 评论区 */
+.giscus-comments {
+  margin-top: 2.4rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.giscus-comments h2 {
+  margin-top: 0;
+}
+
+.giscus-comments .giscus {
+  margin-top: 1rem;
+}
+
+.giscus-comments__notice {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.25rem;
+  background: var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+}
+
+@media print {
+  .doc-meta {
+    border-color: currentcolor;
+    background: none;
+  }
+
+  .giscus-comments {
+    display: none;
+  }
+}

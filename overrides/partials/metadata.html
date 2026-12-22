@@ -1,0 +1,52 @@
+{#-
+  页面顶部展示当前 Markdown 文档的 front matter 元数据。
+  `comment` / `comments` 用于控制 Giscus 评论区，不在这里显示；
+  `template` / `hide` 是 Zensical 博客插件自动注入的内部字段，也不显示。
+-#}
+{% if page.meta %}
+  {% set visible = namespace(count = 0) %}
+  {% for key in page.meta %}
+    {% if key not in ["comment", "comments", "template", "hide"] %}
+      {% set visible.count = visible.count + 1 %}
+    {% endif %}
+  {% endfor %}
+  {% if visible.count > 0 %}
+    <aside class="doc-meta" aria-label="{{ lang.t('blog.meta') }}">
+      <div class="doc-meta__title">
+        {% include ".icons/material/information-outline.svg" %}
+        <span>{{ lang.t("blog.meta") }}</span>
+      </div>
+      <dl class="doc-meta__grid">
+        {% for key in page.meta %}
+          {% if key not in ["comment", "comments", "template", "hide"] %}
+            {% set value = page.meta[key] %}
+            <div class="doc-meta__item">
+              <dt class="doc-meta__key">{{ key }}</dt>
+              <dd class="doc-meta__value">
+                {% if value is none %}
+                  <span class="doc-meta__empty">null</span>
+                {% elif value is boolean %}
+                  <span class="doc-meta__bool">{{ "true" if value else "false" }}</span>
+                {% elif value is string %}
+                  {{ value }}
+                {% elif value is sequence %}
+                  {% for item in value %}
+                    {% if item is mapping %}
+                      <code>{{ item | tojson }}</code>
+                    {% else %}
+                      <span class="doc-meta__chip">{{ item }}</span>
+                    {% endif %}
+                  {% endfor %}
+                {% elif value is mapping %}
+                  <code>{{ value | tojson }}</code>
+                {% else %}
+                  {{ value }}
+                {% endif %}
+              </dd>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </dl>
+    </aside>
+  {% endif %}
+{% endif %}
