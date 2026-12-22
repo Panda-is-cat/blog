@@ -1,0 +1,19 @@
+{#-
+  在页面绘制前恢复左右目录的折叠状态，避免刷新时闪烁。
+-#}
+{% extends "base.html" %}
+{% block extrahead %}
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement
+        if (localStorage.getItem("doc-nav-collapsed") === "1") {
+          root.classList.add("doc-nav-collapsed")
+        }
+        if (localStorage.getItem("doc-toc-collapsed") === "1") {
+          root.classList.add("doc-toc-collapsed")
+        }
+      } catch (error) {}
+    })()
+  </script>
+{% endblock %}

@@ -12,21 +12,18 @@
   {% endfor %}
   {% if visible.count > 0 %}
     <aside class="doc-meta" aria-label="{{ lang.t('blog.meta') }}">
-      <div class="doc-meta__title">
-        {% include ".icons/material/information-outline.svg" %}
-        <span>{{ lang.t("blog.meta") }}</span>
-      </div>
-      <dl class="doc-meta__grid">
+      <div class="doc-meta__title">{{ lang.t("blog.meta") }}</div>
+      <dl class="doc-meta__list">
         {% for key in page.meta %}
           {% if key not in ["comment", "comments", "template", "hide"] %}
             {% set value = page.meta[key] %}
-            <div class="doc-meta__item">
+            <div class="doc-meta__row">
               <dt class="doc-meta__key">{{ key }}</dt>
               <dd class="doc-meta__value">
                 {% if value is none %}
-                  <span class="doc-meta__empty">null</span>
+                  <span class="doc-meta__muted">null</span>
                 {% elif value is boolean %}
-                  <span class="doc-meta__bool">{{ "true" if value else "false" }}</span>
+                  <span class="doc-meta__muted">{{ "true" if value else "false" }}</span>
                 {% elif value is string %}
                   {{ value }}
                 {% elif value is sequence %}
@@ -34,7 +31,10 @@
                     {% if item is mapping %}
                       <code>{{ item | tojson }}</code>
                     {% else %}
-                      <span class="doc-meta__chip">{{ item }}</span>
+                      <span>{{ item }}</span>
+                    {% endif %}
+                    {% if not loop.last %}
+                      <span class="doc-meta__sep">/</span>
                     {% endif %}
                   {% endfor %}
                 {% elif value is mapping %}

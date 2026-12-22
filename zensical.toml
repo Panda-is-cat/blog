@@ -10,6 +10,14 @@ repo_name = "Panda-is-cat/blog"
 edit_uri = "edit/main/docs/"
 
 extra_css = ["stylesheets/extra.css"]
+extra_javascript = ["javascripts/sidebar-toggle.js"]
+
+nav = [
+  { "首页" = "index.md" },
+  { "分类" = "categories/index.md" },
+  { "最近更新" = "blog/index.md" },
+  { "其他" = ["about.md"] },
+]
 
 [project.theme]
 variant = "modern"
@@ -25,7 +33,7 @@ features = [
   "navigation.footer",
   "navigation.indexes",
   "navigation.path",
-  "navigation.sections",
+  "navigation.tabs",
   "navigation.top",
   "navigation.tracking",
   "search.highlight",

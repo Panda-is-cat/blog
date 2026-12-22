@@ -1,87 +1,160 @@
-/* 页面顶部的 front matter 元数据卡片 */
+/* 适当放宽内容区，配合可折叠的左右目录 */
+.md-grid {
+  max-width: 78rem;
+}
+
+/* 页面顶部的 front matter 元数据：每行一项 */
 .doc-meta {
-  margin: 0 0 1.6rem;
-  padding: 0.7rem 0.9rem 0.8rem;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-left: 0.2rem solid var(--md-primary-fg-color);
-  border-radius: 0.35rem;
-  background: var(--md-default-fg-color--lightest);
-  font-size: 0.7rem;
-  line-height: 1.5;
+  margin: 0 0 2rem;
+  padding: 0.9rem 0 0.2rem;
+  border-top: 2px solid var(--md-primary-fg-color);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 0.72rem;
+  line-height: 1.65;
 }
 
 .doc-meta__title {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  margin-bottom: 0.5rem;
-  color: var(--md-primary-fg-color);
-  font-size: 0.66rem;
+  gap: 0.75rem;
+  margin-bottom: 0.2rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.doc-meta__title svg {
-  width: 1rem;
-  height: 1rem;
-  fill: currentcolor;
+.doc-meta__title::after {
+  flex: 1;
+  height: 1px;
+  background: var(--md-default-fg-color--lightest);
+  content: "";
 }
 
-.doc-meta__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 0.35rem 1rem;
+.doc-meta__list {
   margin: 0;
 }
 
-.doc-meta__item {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
+.doc-meta__row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
   align-items: baseline;
-  min-width: 0;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.doc-meta__row:last-child {
+  border-bottom: 0;
 }
 
 .doc-meta__key {
-  flex: none;
   color: var(--md-default-fg-color--light);
   font-family: var(--md-code-font-family, "Roboto Mono", monospace);
-  font-size: 0.62rem;
-}
-
-.doc-meta__key::after {
-  content: ":";
+  font-size: 0.64rem;
 }
 
 .doc-meta__value {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin: 0;
   min-width: 0;
+  margin: 0;
   color: var(--md-default-fg-color);
   overflow-wrap: anywhere;
 }
 
-.doc-meta__chip {
-  display: inline-block;
-  padding: 0 0.35rem;
-  border-radius: 0.2rem;
-  background: var(--md-default-bg-color);
-  font-size: 0.64rem;
+.doc-meta__sep {
+  margin: 0 0.3rem;
+  color: var(--md-default-fg-color--lighter);
 }
 
-.doc-meta__bool,
-.doc-meta__empty {
+.doc-meta__muted {
   color: var(--md-default-fg-color--light);
   font-family: var(--md-code-font-family, "Roboto Mono", monospace);
   font-size: 0.64rem;
 }
 
 .doc-meta code {
+  padding: 0.05rem 0.25rem;
+  border-radius: 0.15rem;
+  background: var(--md-code-bg-color);
   white-space: normal;
   word-break: break-word;
+}
+
+@media screen and (max-width: 44em) {
+  .doc-meta__row {
+    grid-template-columns: 1fr;
+    gap: 0.05rem;
+  }
+}
+
+/* 左右目录的折叠按钮 */
+button.doc-sidebar-toggle {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.doc-sidebar-toggle__icon {
+  display: inline-flex;
+  width: 1.15rem;
+  height: 1.15rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc-sidebar-toggle__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.doc-sidebar-toggle__icon--collapsed {
+  display: none;
+}
+
+html.doc-nav-collapsed .doc-sidebar-toggle--nav .doc-sidebar-toggle__icon--expanded,
+html.doc-toc-collapsed .doc-sidebar-toggle--toc .doc-sidebar-toggle__icon--expanded {
+  display: none;
+}
+
+html.doc-nav-collapsed .doc-sidebar-toggle--nav .doc-sidebar-toggle__icon--collapsed,
+html.doc-toc-collapsed .doc-sidebar-toggle--toc .doc-sidebar-toggle__icon--collapsed {
+  display: inline-flex;
+}
+
+@media screen and (min-width: 60em) {
+  html.doc-toc-collapsed .md-sidebar--secondary {
+    display: none;
+  }
+
+  html.doc-toc-collapsed .md-content > .md-content__inner {
+    margin-right: 0.8rem !important;
+  }
+}
+
+@media screen and (min-width: 76.25em) {
+  html.doc-nav-collapsed .md-sidebar--primary,
+  html.doc-nav-collapsed .md-sidebar--post {
+    display: none;
+  }
+
+  html.doc-nav-collapsed .md-content > .md-content__inner,
+  html.doc-nav-collapsed .md-content--post > .md-content__inner {
+    margin-left: 0.8rem !important;
+  }
+}
+
+@media screen and (max-width: 59.984375em) {
+  .doc-sidebar-toggle--toc {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 76.234375em) {
+  .doc-sidebar-toggle--nav {
+    display: none !important;
+  }
 }
 
 /* Giscus 评论区 */

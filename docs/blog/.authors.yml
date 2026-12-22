@@ -2,4 +2,5 @@ authors:
   panda:
     name: Panda
     description: 一个喜欢折腾的开发者
-    avatar: https://github.com/Panda-is-cat.png
+    # Zensical 要求该字段存在；模板中已不再渲染头像。
+    avatar: ""

@@ -41,7 +41,7 @@ comment: true
 | --- | --- |
 | `title` | 文章标题，也会显示在导航和页面元数据中 |
 | `date` | 发布日期，博客列表和归档按时间排序 |
-| `authors` | 作者标识，需要先在 `docs/blog/.authors.yml` 中定义 |
+| `authors` | 作者标识，需要先在 `docs/blog/.authors.yml` 中定义；头像字段留空，页面不显示头像 |
 | `categories` | 分类，会自动生成分类页 |
 | `tags` | 标签，可自由填写 |
 | `description` | 页面描述，也会显示在元数据卡片中 |
@@ -55,8 +55,18 @@ comment: true
 
 - 遍历当前页面的 `page.meta`，也就是 Markdown 文件的 front matter。
 - 跳过 `comment`、`comments`，以及 Zensical 自动注入的 `template`、`hide`。
-- 列表值显示为标签，对象值显示为 JSON，布尔值按 `true` / `false` 显示。
+- 每项元数据独占一行，样式由 `docs/stylesheets/extra.css` 控制。
+- 列表值用 `/` 分隔，对象值显示为 JSON，布尔值按 `true` / `false` 显示。
 - 如果页面没有任何可展示的元数据，卡片不会出现。
+
+## 导航与折叠
+
+- 顶部标签依次是：首页、分类、最近更新、其他。
+- **其他** 是一个可折叠的分组，关于页 `about.md` 就在这个分组里。
+- 分类页是 `docs/categories/index.md`，新增分类后需要在里面补上入口链接。
+- 顶部左侧按钮折叠左侧目录，右侧按钮折叠右侧目录；折叠状态会保存在浏览器中。
+
+作者头像已经在所有模板中移除，文章页只显示作者名称和简介。
 
 ## Giscus 评论区
 
